@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiola Mare | Italian Seafood</title>
+
+<style>
+body{
+ margin:0;
+ font-family: 'Segoe UI', sans-serif;
+ background:#0b1c2d;
+ color:#fff;
+}
+
+header{
+ background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+ url('https://images.unsplash.com/photo-1555992336-03a23c1e13b1');
+ background-size:cover;
+ padding:80px 20px;
+ text-align:center;
+}
+
+header h1{
+ font-size:48px;
+ letter-spacing:2px;
+}
+
+header p{
+ font-size:18px;
+ color:#d4af37;
+}
+
+section{
+ padding:40px 20px;
+ max-width:900px;
+ margin:auto;
+}
+
+.card{
+ background:#13293d;
+ padding:25px;
+ border-radius:12px;
+ margin-bottom:25px;
+}
+
+h2{
+ color:#d4af37;
+ margin-bottom:15px;
+}
+
+/* FLOATING CHAT ICON */
+#chatIcon{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ width:60px;
+ height:60px;
+ background:#d4af37;
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:28px;
+ color:#0b1c2d;
+ cursor:pointer;
+ box-shadow:0 4px 10px rgba(0,0,0,0.5);
+ z-index:1000;
+}
+
+/* CHAT WINDOW */
+#chatBox{
+ position:fixed;
+ bottom:90px;
+ right:20px;
+ width:320px;
+ background:#ffffff;
+ color:#000;
+ border-radius:15px;
+ display:none;
+ flex-direction:column;
+ overflow:hidden;
+ box-shadow:0 10px 30px rgba(0,0,0,0.6);
+ z-index:1000;
+}
+
+#chatHeader{
+ background:#0b1c2d;
+ color:#fff;
+ padding:10px;
+ text-align:center;
+}
+
+#chatHeader select{
+ margin-top:5px;
+ width:100%;
+}
+
+#chatBody{
+ height:260px;
+ overflow-y:auto;
+ padding:10px;
+ font-size:14px;
+}
+
+.user{
+ text-align:right;
+ margin:6px;
+}
+
+.bot{
+ text-align:left;
+ margin:6px;
+ color:#0b1c2d;
+}
+
+#chatInput{
+ display:flex;
+ border-top:1px solid #ccc;
+}
+
+#chatInput input{
+ flex:1;
+ padding:10px;
+ border:none;
+}
+
+#chatInput button{
+ background:#0b1c2d;
+ color:white;
+ border:none;
+ padding:10px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ background:#07111d;
+ color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FIOLA MARE</h1>
+<p>Italian Coastal Seafood • Georgetown Waterfront</p>
+</header>
+
+<section>
+<div class="card">
+<h2>About Fiola Mare</h2>
+<p>
+Fiola Mare is a luxury Italian seafood restaurant celebrating Chef Fabio Trabocchi’s
+deep connection to the sea. Inspired by Italy’s coastlines including Amalfi, Sicily,
+and the Adriatic, Fiola Mare offers pristine seafood, handmade pastas, and refined
+waterfront dining.
+</p>
+</div>
+
+<div class="card">
+<h2>Location</h2>
+<p>📍 3050 K Street NW, Washington, DC 20007</p>
+<p>📞 (202) 350-4982</p>
+</div>
+
+<div class="card">
+<h2>Hours</h2>
+<ul>
+<li>Monday: 5:00 PM – 9:00 PM</li>
+<li>Tue–Thu: 11:30 AM – 9:00 PM</li>
+<li>Friday: 11:30 AM – 9:30 PM</li>
+<li>Saturday: 11:00 AM – 9:30 PM</li>
+<li>Sunday: 11:00 AM – 9:00 PM</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Menus</h2>
+<p>Dinner • Lunch • Brunch • Pre-Theater • Beverages • Sunday Catch</p>
+</div>
+</section>
+
+<footer>
+© Fiola Mare • Italian Seafood Restaurant
+</footer>
+
+<!-- FLOATING ICON -->
+<div id="chatIcon" onclick="toggleChat()">🤖</div>
+
+<!-- CHAT BOX -->
+<div id="chatBox">
+<div id="chatHeader">
+Fiola Mare AI Assistant
+<select id="lang">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="es">Español</option>
+</select>
+</div>
+
+<div id="chatBody"></div>
+
+<div id="chatInput">
+<input id="msg" placeholder="Ask about Fiola Mare..." />
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<script>
+function toggleChat(){
+ const box = document.getElementById("chatBox");
+ box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+function bot(text){
+ const body = document.getElementById("chatBody");
+ body.innerHTML += `<div class="bot">${text}</div>`;
+ body.scrollTop = body.scrollHeight;
+}
+
+function sendMsg(){
+ const input = document.getElementById("msg");
+ const text = input.value.toLowerCase();
+ const lang = document.getElementById("lang").value;
+ document.getElementById("chatBody").innerHTML += `<div class="user">${input.value}</div>`;
+ input.value="";
+
+ if(lang==="en"){
+  if(text.includes("location")) bot("Fiola Mare is located at 3050 K Street NW, Washington DC.");
+  else if(text.includes("hours")) bot("We are open daily for lunch, brunch, and dinner.");
+  else if(text.includes("menu")) bot("Our menu features Italian seafood, crudos, handmade pasta, and seafood towers.");
+  else bot("I can only answer questions related to Fiola Mare restaurant.");
+ }
+
+ if(lang==="hi"){
+  if(text.includes("पता")||text.includes("location")) bot("Fiola Mare का पता है: 3050 K Street NW, Washington DC।");
+  else if(text.includes("समय")) bot("रेस्टोरेंट सप्ताह के सभी दिन खुला रहता है।");
+  else bot("मैं केवल Fiola Mare रेस्टोरेंट के बारे में ही जानकारी दे सकता हूँ।");
+ }
+
+ if(lang==="es"){
+  if(text.includes("ubicación")) bot("Fiola Mare está ubicado en 3050 K Street NW, Washington DC.");
+  else if(text.includes("horario")) bot("Estamos abiertos todos los días.");
+  else bot("Solo puedo responder preguntas sobre el restaurante Fiola Mare.");
+ }
+}
+</script>
+
+</body>
+  </html>
+  
